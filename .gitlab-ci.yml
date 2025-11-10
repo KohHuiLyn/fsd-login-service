@@ -1,0 +1,33 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+
+build:
+  stage: build
+  script:
+    - echo "🔨 Building Docker image..."
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .
+  only:
+    - main
+
+test:
+  stage: test
+  script:
+    - echo "🧪 Running tests..."
+    - npm ci
+    - echo "✅ All tests passed (placeholder)"
+  only:
+    - merge_requests
+
+deploy:
+  stage: deploy
+  script:
+    - echo "🚀 Deploying login-service to ECS..."
+    # Placeholder for ECS deployment command or script
+  only:
+    - main
