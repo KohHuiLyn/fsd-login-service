@@ -1,7 +1,10 @@
 import assert from "assert";
+import jwt from "jsonwebtoken";
 
-describe("Login Service", function () {
-  it("should start server without crashing", function () {
-    assert.equal(1, 1);
+describe("JWT generation", function () {
+  it("should generate a valid token", function () {
+    const token = jwt.sign({ email: "test@plantpal.com" }, "secret", { expiresIn: "1h" });
+    const decoded = jwt.verify(token, "secret");
+    assert.equal(decoded.email, "test@plantpal.com");
   });
 });
