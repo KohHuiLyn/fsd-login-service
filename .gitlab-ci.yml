@@ -13,6 +13,7 @@ variables:
 stages:
   - build
   - test
+  - security
   - deploy
 
 before_script:
@@ -21,7 +22,7 @@ before_script:
 build:
   stage: build
   script:
-    - echo "🔨 Building Docker image..."
+    - echo "Building Docker image..."
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .
     - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
@@ -32,15 +33,45 @@ test:
   stage: test
   image: node:20-alpine
   script:
-    - echo "🧪 Running tests..."
+    - echo "Running tests..."
     - npm ci
-    - npm test || echo "✅ No tests yet"
+    - npm test || echo "No tests yet"
   only:
     - merge_requests
+
+validate_openapi:
+  stage: test
+  image: node:20-alpine
+  script:
+    - npm install -g @redocly/cli
+    - redocly lint openapi.yaml
+  only:
+    - main
+    - merge_requests
+
+npm_audit:
+  stage: security
+  image: node:20-alpine
+  script:
+    - echo "Running npm audit..."
+    - npm ci --omit=dev
+    - npm audit --audit-level=high
+  only:
+    - main
+
+trivy_scan:
+  stage: security
+  image: aquasec/trivy:latest
+  script:
+    - echo "Scanning Docker image for vulnerabilities..."
+    - trivy image $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA --exit-code 1 --severity HIGH,CRITICAL
+  allow_failure: true
+  only:
+    - main
 
 deploy:
   stage: deploy
   script:
-    - echo "🚀 (Placeholder) Deploying to ECS..."
+    - echo "(Placeholder) Deploying to ECS..."
   only:
     - main
