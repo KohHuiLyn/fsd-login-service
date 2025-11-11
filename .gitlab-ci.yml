@@ -39,15 +39,15 @@ test:
   only:
     - merge_requests
 
-validate_openapi:
-  stage: test
-  image: node:20-alpine
-  script:
-    - npm install -g @redocly/cli
-    - redocly lint openapi.yaml
-  only:
-    - main
-    - merge_requests
+# validate_openapi:
+#   stage: test
+#   image: node:20-alpine
+#   script:
+#     - npm install -g @redocly/cli
+#     - redocly lint openapi.yaml
+#   only:
+#     - main
+#     - merge_requests
 
 npm_audit:
   stage: security

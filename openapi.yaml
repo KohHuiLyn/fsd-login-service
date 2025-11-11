@@ -6,6 +6,9 @@ info:
     The **Login-Service** handles authentication and user registration for the PlantPal ecosystem.
     It orchestrates with the **User-Service** to verify credentials and create new user records.
     This documentation defines the REST API contract for login, registration, and health checks.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
   contact:
     name: PlantPal Login Service Gitlab
     url: https://gitlab.com/cs302-2025/g4-team1/plantpal/login-service
@@ -214,5 +217,5 @@ components:
           type: number
           example: 1023.45
 
-# security:
-#   - bearerAuth: []
+security:
+  - bearerAuth: []
