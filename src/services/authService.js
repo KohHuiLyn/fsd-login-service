@@ -71,7 +71,7 @@ export async function login({ email, password }) {
 /**
  * REGISTER
  */
-export async function register({ email, password, role }) {
+export async function register({ email, username, phoneNumber, password, role }) {
   try {
     const existing = await userService.getUserByEmail(email);
     if (existing) {
@@ -79,7 +79,13 @@ export async function register({ email, password, role }) {
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const user = await userService.createUser({ email, passwordHash, role });
+    const user = await userService.createUser({
+      email,
+      username,
+      phoneNumber,
+      passwordHash,
+      role,
+    });
 
     const token = jwt.sign(
       { id: user.id, email, role },
@@ -92,7 +98,6 @@ export async function register({ email, password, role }) {
       body: {
         message: "Registration successful",
         token,
-        user,
       },
     };
   } catch (err) {

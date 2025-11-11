@@ -7,6 +7,15 @@ export const loginSchema = z.object({
 
 export const registerSchema = z.object({
   email: z.string().trim().email("Invalid email format"),
+  username: z
+    .string()
+    .trim()
+    .min(3, "Username must be at least 3 characters long")
+    .regex(/^[A-Za-z0-9_]+$/, "Username can only contain letters, numbers, and underscores"),
+  phoneNumber: z
+    .string()
+    .trim()
+    .regex(/^\+?[0-9]{8,15}$/, "Invalid phone number format"),
   password: z
     .string()
     .min(8, "Password must be at least 8 characters long")
