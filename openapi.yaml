@@ -163,8 +163,8 @@ components:
           type: object
           properties:
             id:
-              type: integer
-              example: 1
+              type: string
+              example: jsud-f8234jfsd
             email:
               type: string
               example: test@plantpal.com
@@ -185,8 +185,8 @@ components:
           type: object
           properties:
             id:
-              type: integer
-              example: 2
+              type: string
+              example: jsud-f8234jfsd
             email:
               type: string
               example: newuser@plantpal.com
