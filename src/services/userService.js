@@ -18,7 +18,8 @@ axiosRetry(axios, { retries: 3, retryDelay: axiosRetry.exponentialDelay });
 // ----------------------------------------------------------
 // Environment Configuration (DevOps Best Practice)
 // ----------------------------------------------------------
-const USER_SERVICE_URL = process.env.USER_SERVICE_URL || "http://localhost:3001";
+// const USER_SERVICE_URL = process.env.USER_SERVICE_URL || "http://localhost:3001";
+const USER_SERVICE_URL = "http://itlm-user-cloudmapservice.itlm-user-namespace:3001";
 const INTERNAL_API_SECRET = process.env.INTERNAL_API_SECRET || "my-super-secret-key";
 
 // Centralized header configuration for internal authentication
@@ -31,6 +32,7 @@ const INTERNAL_HEADERS = {
 // ----------------------------------------------------------
 export async function getUserByEmail(email) {
   try {
+    
     const response = await axios.get(`${USER_SERVICE_URL}/users`, {
       params: { email },
       headers: INTERNAL_HEADERS,

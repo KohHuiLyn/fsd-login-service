@@ -36,9 +36,10 @@ export async function login({ email, password }) {
       trackFailedAttempt(email);
       return { status: 401, body: { message: "Invalid email or password" } };
     }
+    console.log(user);
 
     // 3️⃣ Verify password
-    const valid = await bcrypt.compare(password, user.passwordHash);
+    const valid = await bcrypt.compare(password, user.password_hash);
     if (!valid) {
       trackFailedAttempt(email);
       return { status: 401, body: { message: "Invalid email or password" } };
